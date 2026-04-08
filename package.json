@@ -1,0 +1,13 @@
+{
+  "name": "socilytix-workspace",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c green,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": ".\\.tools\\apache-maven-3.9.9\\bin\\mvn.cmd -f backend/pom.xml spring-boot:run",
+    "dev:frontend": "npm --prefix frontend run dev -- --host localhost --port 5173"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

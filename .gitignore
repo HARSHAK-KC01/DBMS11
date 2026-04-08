@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+backend/target/
+frontend/dist/
+
+# Local tools and temp
+.tools/
+NUL
+*.log
+*.tmp
+
+# Environment files
+.env
+*.env
+frontend/.env
+backend/.env

@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: socilytix-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/socilytix?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:Hh123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:U29jaWx5dGl4QXBwU2VjcmV0S2V5Rm9ySldUT2ZCNEJpdHNBbmRTYWZl}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  sync:
+    fixed-rate-ms: ${SYNC_FIXED_RATE_MS:60000}
+
+logging:
+  level:
+    org.springframework.security: INFO
